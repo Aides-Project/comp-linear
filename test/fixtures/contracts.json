@@ -1,0 +1,858 @@
+[
+  {
+    "connector": "linear",
+    "operation": "directory",
+    "caller": "view",
+    "input": {
+      "kind": "states"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "directory",
+    "caller": "agent",
+    "input": {
+      "kind": "states"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "directory",
+    "caller": "widget",
+    "input": {
+      "kind": "states"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "directory",
+    "caller": "automation",
+    "input": {
+      "kind": "states"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "directory",
+    "caller": "agent",
+    "input": {
+      "kind": "states",
+      "query": "mutation { unexpected }"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "directory",
+    "caller": "agent",
+    "input": {
+      "kind": "states"
+    },
+    "output": {
+      "items": [],
+      "secret": "bad"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "issues",
+    "caller": "view",
+    "input": {
+      "mode": "blocked",
+      "through": "2026-12-25"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "issues",
+    "caller": "agent",
+    "input": {
+      "mode": "blocked",
+      "through": "2026-12-25"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "issues",
+    "caller": "widget",
+    "input": {
+      "mode": "blocked",
+      "through": "2026-12-25"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "issues",
+    "caller": "automation",
+    "input": {
+      "mode": "blocked",
+      "through": "2026-12-25"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "issues",
+    "caller": "agent",
+    "input": {
+      "mode": "blocked",
+      "through": "2026-12-25",
+      "query": "mutation { unexpected }"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "issues",
+    "caller": "agent",
+    "input": {
+      "mode": "blocked",
+      "through": "2026-12-25"
+    },
+    "output": {
+      "items": [],
+      "secret": "bad"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "blockers",
+    "caller": "view",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "blockers",
+    "caller": "agent",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "blockers",
+    "caller": "widget",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "blockers",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "blockers",
+    "caller": "agent",
+    "input": {
+      "query": "mutation { unexpected }"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "blockers",
+    "caller": "agent",
+    "input": {},
+    "output": {
+      "items": [],
+      "secret": "bad"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "id": "00000000-0000-4000-8000-000000000001"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "detail",
+    "caller": "agent",
+    "input": {
+      "id": "00000000-0000-4000-8000-000000000001"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "detail",
+    "caller": "widget",
+    "input": {
+      "id": "00000000-0000-4000-8000-000000000001"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "detail",
+    "caller": "automation",
+    "input": {
+      "id": "00000000-0000-4000-8000-000000000001"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "detail",
+    "caller": "agent",
+    "input": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "query": "mutation { unexpected }"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "detail",
+    "caller": "agent",
+    "input": {
+      "id": "00000000-0000-4000-8000-000000000001"
+    },
+    "output": {
+      "items": [],
+      "secret": "bad"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "title": "Renew staging fixtures",
+      "newId": "00000000-0000-4000-8000-000000000004",
+      "stateId": "00000000-0000-4000-8000-000000000003"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "title": "Renew staging fixtures",
+      "newId": "00000000-0000-4000-8000-000000000004",
+      "stateId": "00000000-0000-4000-8000-000000000003"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "create",
+    "caller": "widget",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "title": "Renew staging fixtures",
+      "newId": "00000000-0000-4000-8000-000000000004",
+      "stateId": "00000000-0000-4000-8000-000000000003"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "create",
+    "caller": "automation",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "title": "Renew staging fixtures",
+      "newId": "00000000-0000-4000-8000-000000000004",
+      "stateId": "00000000-0000-4000-8000-000000000003"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "title": "Renew staging fixtures",
+      "newId": "00000000-0000-4000-8000-000000000004",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "query": "mutation { unexpected }"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "title": "Renew staging fixtures",
+      "newId": "00000000-0000-4000-8000-000000000004",
+      "stateId": "00000000-0000-4000-8000-000000000003"
+    },
+    "output": {
+      "items": [],
+      "secret": "bad"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Renew staging fixtures",
+      "newId": "00000000-0000-4000-8000-000000000004",
+      "stateId": "00000000-0000-4000-8000-000000000003"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "DEV-4",
+      "version": "2026-12-24T11:00:00Z",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "assigneeId": "",
+      "priority": "3",
+      "field": "priority",
+      "value": "1"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "update",
+    "caller": "agent",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "DEV-4",
+      "version": "2026-12-24T11:00:00Z",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "assigneeId": "",
+      "priority": "3",
+      "field": "priority",
+      "value": "1"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "update",
+    "caller": "widget",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "DEV-4",
+      "version": "2026-12-24T11:00:00Z",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "assigneeId": "",
+      "priority": "3",
+      "field": "priority",
+      "value": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "update",
+    "caller": "automation",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "DEV-4",
+      "version": "2026-12-24T11:00:00Z",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "assigneeId": "",
+      "priority": "3",
+      "field": "priority",
+      "value": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "update",
+    "caller": "agent",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "DEV-4",
+      "version": "2026-12-24T11:00:00Z",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "assigneeId": "",
+      "priority": "3",
+      "field": "priority",
+      "value": "1",
+      "query": "mutation { unexpected }"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "update",
+    "caller": "agent",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "DEV-4",
+      "version": "2026-12-24T11:00:00Z",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "assigneeId": "",
+      "priority": "3",
+      "field": "priority",
+      "value": "1"
+    },
+    "output": {
+      "items": [],
+      "secret": "bad"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "DEV-4",
+      "version": "2026-12-24T11:00:00Z",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "assigneeId": "",
+      "priority": "3",
+      "field": "priority",
+      "value": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "comment",
+    "caller": "view",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "DEV-4",
+      "version": "2026-12-24T11:00:00Z",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "assigneeId": "",
+      "priority": "3",
+      "newId": "00000000-0000-4000-8000-000000000004",
+      "body": "Any updates?"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "comment",
+    "caller": "agent",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "DEV-4",
+      "version": "2026-12-24T11:00:00Z",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "assigneeId": "",
+      "priority": "3",
+      "newId": "00000000-0000-4000-8000-000000000004",
+      "body": "Any updates?"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "comment",
+    "caller": "widget",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "DEV-4",
+      "version": "2026-12-24T11:00:00Z",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "assigneeId": "",
+      "priority": "3",
+      "newId": "00000000-0000-4000-8000-000000000004",
+      "body": "Any updates?"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "comment",
+    "caller": "automation",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "DEV-4",
+      "version": "2026-12-24T11:00:00Z",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "assigneeId": "",
+      "priority": "3",
+      "newId": "00000000-0000-4000-8000-000000000004",
+      "body": "Any updates?"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "comment",
+    "caller": "agent",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "DEV-4",
+      "version": "2026-12-24T11:00:00Z",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "assigneeId": "",
+      "priority": "3",
+      "newId": "00000000-0000-4000-8000-000000000004",
+      "body": "Any updates?",
+      "query": "mutation { unexpected }"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "comment",
+    "caller": "agent",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "DEV-4",
+      "version": "2026-12-24T11:00:00Z",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "assigneeId": "",
+      "priority": "3",
+      "newId": "00000000-0000-4000-8000-000000000004",
+      "body": "Any updates?"
+    },
+    "output": {
+      "items": [],
+      "secret": "bad"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "comment",
+    "caller": "view",
+    "input": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "key": "DEV-4",
+      "version": "2026-12-24T11:00:00Z",
+      "stateId": "00000000-0000-4000-8000-000000000003",
+      "assigneeId": "",
+      "priority": "3",
+      "newId": "00000000-0000-4000-8000-000000000004",
+      "body": "Any updates?"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linearagent",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000002",
+      "title": "Staging"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linearagent",
+    "operation": "search",
+    "caller": "agent",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000002",
+      "title": "Staging"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linearagent",
+    "operation": "search",
+    "caller": "widget",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000002",
+      "title": "Staging"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linearagent",
+    "operation": "search",
+    "caller": "automation",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000002",
+      "title": "Staging"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linearagent",
+    "operation": "search",
+    "caller": "agent",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000002",
+      "title": "Staging",
+      "query": "mutation { unexpected }"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linearagent",
+    "operation": "search",
+    "caller": "agent",
+    "input": {
+      "resource": "00000000-0000-4000-8000-000000000002",
+      "title": "Staging"
+    },
+    "output": {
+      "items": [],
+      "secret": "bad"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "linear",
+    "operation": "directory",
+    "caller": "view",
+    "input": {
+      "kind": "states"
+    },
+    "output": {
+      "source": "Workshop / Tools",
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "asOf": "2026-12-24T12:00:00Z",
+      "status": "ok",
+      "next": "",
+      "items": [
+        {
+          "title": "In Progress",
+          "id": "00000000-0000-4000-8000-000000000010",
+          "choice": "In Progress · 00000000-0000-4000-8000-000000000010"
+        },
+        {
+          "title": "Done",
+          "id": "00000000-0000-4000-8000-000000000011",
+          "choice": "Done · 00000000-0000-4000-8000-000000000011"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "directory",
+    "caller": "view",
+    "input": {
+      "kind": "members"
+    },
+    "output": {
+      "source": "Workshop / Tools",
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "asOf": "2026-12-24T12:00:00Z",
+      "status": "ok",
+      "next": "",
+      "items": [
+        {
+          "title": "Mina",
+          "id": "00000000-0000-4000-8000-000000000020",
+          "choice": "Mina · 00000000-0000-4000-8000-000000000020"
+        },
+        {
+          "title": "Kai",
+          "id": "00000000-0000-4000-8000-000000000021",
+          "choice": "Kai · 00000000-0000-4000-8000-000000000021"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "directory",
+    "caller": "view",
+    "input": {
+      "kind": "projects"
+    },
+    "output": {
+      "source": "Workshop / Tools",
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "asOf": "2026-12-24T12:00:00Z",
+      "status": "ok",
+      "next": "",
+      "items": [
+        {
+          "title": "Onboarding",
+          "id": "00000000-0000-4000-8000-000000000030",
+          "choice": "Onboarding · 00000000-0000-4000-8000-000000000030"
+        },
+        {
+          "title": "Launch",
+          "id": "00000000-0000-4000-8000-000000000031",
+          "choice": "Launch · 00000000-0000-4000-8000-000000000031"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "directory",
+    "caller": "view",
+    "input": {
+      "kind": "labels"
+    },
+    "output": {
+      "source": "Workshop / Tools",
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "asOf": "2026-12-24T12:00:00Z",
+      "status": "ok",
+      "next": "",
+      "items": [
+        {
+          "title": "Documentation",
+          "id": "00000000-0000-4000-8000-000000000040",
+          "choice": "Documentation · 00000000-0000-4000-8000-000000000040"
+        },
+        {
+          "title": "Client",
+          "id": "00000000-0000-4000-8000-000000000041",
+          "choice": "Client · 00000000-0000-4000-8000-000000000041"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "directory",
+    "caller": "view",
+    "input": {
+      "kind": "cycles"
+    },
+    "output": {
+      "source": "Workshop / Tools",
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "asOf": "2026-12-24T12:00:00Z",
+      "status": "ok",
+      "next": "",
+      "items": [
+        {
+          "title": "#14 · Winter",
+          "id": "00000000-0000-4000-8000-000000000050",
+          "choice": "#14 · Winter · 00000000-0000-4000-8000-000000000050"
+        },
+        {
+          "title": "#15 · Spring",
+          "id": "00000000-0000-4000-8000-000000000051",
+          "choice": "#15 · Spring · 00000000-0000-4000-8000-000000000051"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "issues",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "source": "Workshop / Tools",
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "asOf": "2026-12-24T12:00:00Z",
+      "status": "ok",
+      "next": "",
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "title": "Review the welcome guide",
+          "key": "TOOL-3",
+          "link": "https://linear.app/workshop/issue/TOOL-3",
+          "version": "2026-12-24T11:59:00Z",
+          "priority": "3",
+          "state": "In Progress",
+          "stateId": "00000000-0000-4000-8000-000000000010",
+          "assignee": "Kai",
+          "assigneeId": "00000000-0000-4000-8000-000000000021",
+          "project": "Onboarding",
+          "projectId": "00000000-0000-4000-8000-000000000030",
+          "cycle": "#14",
+          "cycleId": "00000000-0000-4000-8000-000000000050",
+          "labels": "00000000-0000-4000-8000-000000000040",
+          "due": "2026-12-26"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "title": "Polish the keyboard shortcuts",
+          "key": "TOOL-4",
+          "link": "https://linear.app/workshop/issue/TOOL-4",
+          "version": "2026-12-24T11:59:00Z",
+          "priority": "4",
+          "state": "In Progress",
+          "stateId": "00000000-0000-4000-8000-000000000010",
+          "assignee": "Mina",
+          "assigneeId": "00000000-0000-4000-8000-000000000020",
+          "project": "Onboarding",
+          "projectId": "00000000-0000-4000-8000-000000000030",
+          "cycle": "#14",
+          "cycleId": "00000000-0000-4000-8000-000000000050",
+          "labels": "00000000-0000-4000-8000-000000000040",
+          "due": "2026-12-26"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "linear",
+    "operation": "blockers",
+    "caller": "widget",
+    "input": {},
+    "output": {
+      "source": "Workshop / Tools",
+      "resource": "00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002",
+      "asOf": "2026-12-24T12:00:00Z",
+      "status": "ok",
+      "next": "",
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "title": "Review the welcome guide",
+          "key": "TOOL-3",
+          "link": "https://linear.app/workshop/issue/TOOL-3",
+          "version": "2026-12-24T11:59:00Z",
+          "priority": "3",
+          "state": "In Progress",
+          "stateId": "00000000-0000-4000-8000-000000000010",
+          "assignee": "Kai",
+          "assigneeId": "00000000-0000-4000-8000-000000000021",
+          "project": "Onboarding",
+          "projectId": "00000000-0000-4000-8000-000000000030",
+          "cycle": "#14",
+          "cycleId": "00000000-0000-4000-8000-000000000050",
+          "labels": "00000000-0000-4000-8000-000000000040",
+          "due": "2026-12-26"
+        }
+      ]
+    },
+    "expect": "accept"
+  }
+]

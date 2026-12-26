@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "linear",
+  "name": "Linear",
+  "version": "1.0.0",
+  "minAidesVersion": "0.8.3",
+  "description": "Track Linear issues across teams, projects and cycles.",
+  "license": "MIT",
+  "keywords": [
+    "Linear",
+    "issue",
+    "cycle",
+    "project",
+    "blockers",
+    "项目",
+    "工单",
+    "周期",
+    "阻塞项",
+    "问题跟进"
+  ],
+  "connectors": [
+    {
+      "id": "linear",
+      "name": "Linear issues",
+      "entry": "connector/linear.json"
+    },
+    {
+      "id": "linearagent",
+      "name": "Linear MCP search",
+      "entry": "connector/linearagent.json"
+    }
+  ],
+  "skills": [
+    {
+      "id": "triage",
+      "name": "Review Linear blockers",
+      "entry": "skills/triage/SKILL.md",
+      "requires": [
+        "connector:linear"
+      ],
+      "optionalRequires": [
+        "connector:linearagent"
+      ],
+      "aliases": [
+        "跟进 Linear 阻塞项",
+        "汇总本周未完成的问题"
+      ],
+      "examples": [
+        "Summarize unfinished issues due this week and draft a comment for each blocked issue.",
+        "汇总本周未完成的问题，给每个阻塞项拟一条跟进评论。"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "issues",
+      "name": "Team issues",
+      "entry": "views/issues.json",
+      "requires": [
+        "connector:linear"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "blockers",
+      "name": "Current cycle blockers",
+      "entry": "widgets/blockers.json",
+      "requires": [
+        "connector:linear"
+      ]
+    }
+  ]
+}

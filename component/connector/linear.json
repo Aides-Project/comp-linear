@@ -1,0 +1,1281 @@
+{
+  "connections": [
+    {
+      "id": "linear",
+      "origin": "https://api.linear.app"
+    }
+  ],
+  "resources": [
+    {
+      "id": "team",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "directory",
+      "name": "Browse a Linear team",
+      "aliases": [
+        "查找 Linear 团队选项"
+      ],
+      "description": "Get current IDs from states, members, projects, cycles or labels for the selected team. Pass next as cursor for more.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 73
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "states",
+              "members",
+              "projects",
+              "cycles",
+              "labels"
+            ]
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified"
+            ]
+          },
+          "next": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "choice": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "choice"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 25
+          }
+        },
+        "required": [
+          "resource",
+          "source",
+          "asOf",
+          "status",
+          "next",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "linear",
+      "resources": [
+        "team"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "linear"
+        }
+      }
+    },
+    {
+      "id": "issues",
+      "name": "Find Linear issues",
+      "aliases": [
+        "筛选 Linear 问题"
+      ],
+      "description": "Filter by project, cycle, state, assignee or label UUID, title substring or inclusive due dates from and through (YYYY-MM-DD). Modes open (default), all, active (open in this cycle), blocked (all open blocked), blockers (blocked this cycle). Keep filters for next cursor.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 73
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "project": {
+            "type": "string",
+            "maxLength": 36
+          },
+          "cycle": {
+            "type": "string",
+            "maxLength": 36
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 36
+          },
+          "assignee": {
+            "type": "string",
+            "maxLength": 36
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 36
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "all",
+              "open",
+              "active",
+              "blocked",
+              "blockers"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "from": {
+            "type": "string",
+            "maxLength": 10
+          },
+          "through": {
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified"
+            ]
+          },
+          "next": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "link": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "stateId": {
+                  "type": "string"
+                },
+                "assignee": {
+                  "type": "string"
+                },
+                "assigneeId": {
+                  "type": "string"
+                },
+                "project": {
+                  "type": "string"
+                },
+                "projectId": {
+                  "type": "string"
+                },
+                "cycle": {
+                  "type": "string"
+                },
+                "cycleId": {
+                  "type": "string"
+                },
+                "labels": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "key",
+                "title",
+                "link",
+                "version",
+                "priority",
+                "state",
+                "stateId",
+                "assignee",
+                "assigneeId",
+                "project",
+                "projectId",
+                "cycle",
+                "cycleId",
+                "labels",
+                "due"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 12
+          }
+        },
+        "required": [
+          "resource",
+          "source",
+          "asOf",
+          "status",
+          "next",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "linear",
+      "resources": [
+        "team"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "linear"
+        }
+      }
+    },
+    {
+      "id": "blockers",
+      "name": "Check current Linear blockers",
+      "aliases": [
+        "查看 Linear 本周期阻塞项"
+      ],
+      "description": "List open issues with unresolved blocking relations in the active cycle. Supply next as cursor for more.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 73
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified"
+            ]
+          },
+          "next": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "link": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "stateId": {
+                  "type": "string"
+                },
+                "assignee": {
+                  "type": "string"
+                },
+                "assigneeId": {
+                  "type": "string"
+                },
+                "project": {
+                  "type": "string"
+                },
+                "projectId": {
+                  "type": "string"
+                },
+                "cycle": {
+                  "type": "string"
+                },
+                "cycleId": {
+                  "type": "string"
+                },
+                "labels": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "key",
+                "title",
+                "link",
+                "version",
+                "priority",
+                "state",
+                "stateId",
+                "assignee",
+                "assigneeId",
+                "project",
+                "projectId",
+                "cycle",
+                "cycleId",
+                "labels",
+                "due"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 12
+          }
+        },
+        "required": [
+          "resource",
+          "source",
+          "asOf",
+          "status",
+          "next",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "linear",
+      "resources": [
+        "team"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "linear"
+        }
+      }
+    },
+    {
+      "id": "detail",
+      "name": "Inspect issue and comments",
+      "aliases": [
+        "查看 Linear 问题及评论"
+      ],
+      "description": "Get one team issue by UUID. Description and comment previews end with an ellipsis when clipped. Use next as cursor for older comments.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 73
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified"
+            ]
+          },
+          "next": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "link": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "stateId": {
+                  "type": "string"
+                },
+                "assignee": {
+                  "type": "string"
+                },
+                "assigneeId": {
+                  "type": "string"
+                },
+                "project": {
+                  "type": "string"
+                },
+                "projectId": {
+                  "type": "string"
+                },
+                "cycle": {
+                  "type": "string"
+                },
+                "cycleId": {
+                  "type": "string"
+                },
+                "labels": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "nextComments": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "key",
+                "title",
+                "link",
+                "version",
+                "priority",
+                "state",
+                "stateId",
+                "assignee",
+                "assigneeId",
+                "project",
+                "projectId",
+                "cycle",
+                "cycleId",
+                "labels",
+                "due",
+                "description",
+                "nextComments"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          },
+          "comments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "created": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "body",
+                "author",
+                "created"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "resource",
+          "source",
+          "asOf",
+          "status",
+          "next",
+          "items",
+          "comments"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "linear",
+      "resources": [
+        "team"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "linear"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "name": "Create a Linear issue",
+      "aliases": [
+        "创建 Linear 问题"
+      ],
+      "description": "Confirm team and current state UUID, then create one issue. Use a fresh UUID as newId. Do not replay.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 73
+          },
+          "newId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1
+          },
+          "stateId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "resource",
+          "newId",
+          "title",
+          "stateId"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified"
+            ]
+          },
+          "next": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "link": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "stateId": {
+                  "type": "string"
+                },
+                "assignee": {
+                  "type": "string"
+                },
+                "assigneeId": {
+                  "type": "string"
+                },
+                "project": {
+                  "type": "string"
+                },
+                "projectId": {
+                  "type": "string"
+                },
+                "cycle": {
+                  "type": "string"
+                },
+                "cycleId": {
+                  "type": "string"
+                },
+                "labels": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "key",
+                "title",
+                "link",
+                "version",
+                "priority",
+                "state",
+                "stateId",
+                "assignee",
+                "assigneeId",
+                "project",
+                "projectId",
+                "cycle",
+                "cycleId",
+                "labels",
+                "due"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "resource",
+          "source",
+          "asOf",
+          "status",
+          "next",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "linear",
+      "resources": [
+        "team"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "linear"
+        }
+      }
+    },
+    {
+      "id": "update",
+      "name": "Edit a Linear issue",
+      "aliases": [
+        "修改 Linear 问题"
+      ],
+      "description": "Compare current issue values before changing one field. Use value 0–4 for priority, a team state ID for stateId or a team user ID or unassigned for assigneeId. Non-atomic. Verify before any retry.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 73
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "stateId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assigneeId": {
+            "type": "string",
+            "maxLength": 36
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "stateId",
+              "assigneeId",
+              "priority"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 36
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "key",
+          "version",
+          "stateId",
+          "assigneeId",
+          "priority",
+          "field",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified"
+            ]
+          },
+          "next": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "link": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "stateId": {
+                  "type": "string"
+                },
+                "assignee": {
+                  "type": "string"
+                },
+                "assigneeId": {
+                  "type": "string"
+                },
+                "project": {
+                  "type": "string"
+                },
+                "projectId": {
+                  "type": "string"
+                },
+                "cycle": {
+                  "type": "string"
+                },
+                "cycleId": {
+                  "type": "string"
+                },
+                "labels": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "key",
+                "title",
+                "link",
+                "version",
+                "priority",
+                "state",
+                "stateId",
+                "assignee",
+                "assigneeId",
+                "project",
+                "projectId",
+                "cycle",
+                "cycleId",
+                "labels",
+                "due"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "resource",
+          "source",
+          "asOf",
+          "status",
+          "next",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "linear",
+      "resources": [
+        "team"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "linear"
+        }
+      }
+    },
+    {
+      "id": "comment",
+      "name": "Post a Linear comment",
+      "aliases": [
+        "发布 Linear 评论"
+      ],
+      "description": "Post one approved comment on the selected issue, using current issue fields and a fresh newId UUID. Mentions can notify others. Verify exact text and parent.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 73
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "stateId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assigneeId": {
+            "type": "string",
+            "maxLength": 36
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "newId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "key",
+          "version",
+          "stateId",
+          "assigneeId",
+          "priority",
+          "newId",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified"
+            ]
+          },
+          "next": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "link": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "stateId": {
+                  "type": "string"
+                },
+                "assignee": {
+                  "type": "string"
+                },
+                "assigneeId": {
+                  "type": "string"
+                },
+                "project": {
+                  "type": "string"
+                },
+                "projectId": {
+                  "type": "string"
+                },
+                "cycle": {
+                  "type": "string"
+                },
+                "cycleId": {
+                  "type": "string"
+                },
+                "labels": {
+                  "type": "string"
+                },
+                "due": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "commentId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "key",
+                "title",
+                "link",
+                "version",
+                "priority",
+                "state",
+                "stateId",
+                "assignee",
+                "assigneeId",
+                "project",
+                "projectId",
+                "cycle",
+                "cycleId",
+                "labels",
+                "due",
+                "body",
+                "commentId"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "resource",
+          "source",
+          "asOf",
+          "status",
+          "next",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "linear",
+      "resources": [
+        "team"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "linear"
+        }
+      }
+    }
+  ]
+}

@@ -1,16 +1,33 @@
 {
   "schemaVersion": 1,
   "id": "linear",
-  "name": "linear",
+  "name": "Linear",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
+  "minAidesVersion": "0.8.3",
   "description": "Track Linear issues across teams, projects and cycles.",
   "license": "MIT",
-  "skills": [
+  "keywords": [
+    "Linear",
+    "issue",
+    "cycle",
+    "project",
+    "blockers",
+    "项目",
+    "工单",
+    "周期",
+    "阻塞项",
+    "问题跟进"
+  ],
+  "connectors": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "linear",
+      "name": "Linear issues",
+      "entry": "connector/linear.json"
+    },
+    {
+      "id": "linearagent",
+      "name": "Linear MCP search",
+      "entry": "connector/linearagent.json"
     }
   ]
 }

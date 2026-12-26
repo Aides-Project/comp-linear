@@ -1,0 +1,1039 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.issues.name",
+  "accessibility": "@l10n:view.issues.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "dataSources": [
+    {
+      "id": "states",
+      "operation": "directory",
+      "name": "@l10n:f.state",
+      "input": {
+        "kind": "states",
+        "cursor": "$state.statesPage"
+      }
+    },
+    {
+      "id": "members",
+      "operation": "directory",
+      "name": "@l10n:f.assignee",
+      "input": {
+        "kind": "members",
+        "cursor": "$state.membersPage"
+      }
+    },
+    {
+      "id": "projects",
+      "operation": "directory",
+      "name": "@l10n:f.project",
+      "input": {
+        "kind": "projects",
+        "cursor": "$state.projectsPage"
+      }
+    },
+    {
+      "id": "cycles",
+      "operation": "directory",
+      "name": "@l10n:f.cycle",
+      "input": {
+        "kind": "cycles",
+        "cursor": "$state.cyclesPage"
+      }
+    },
+    {
+      "id": "labels",
+      "operation": "directory",
+      "name": "@l10n:f.label",
+      "input": {
+        "kind": "labels",
+        "cursor": "$state.labelsPage"
+      }
+    },
+    {
+      "id": "issues",
+      "operation": "issues",
+      "name": "@l10n:view.issues.name",
+      "input": {
+        "state": "$state.state",
+        "assignee": "$state.assignee",
+        "project": "$state.project",
+        "cycle": "$state.cycle",
+        "label": "$state.label",
+        "mode": "$state.mode",
+        "title": "$state.title",
+        "from": "$state.from",
+        "through": "$state.through",
+        "cursor": "$state.cursor"
+      }
+    }
+  ],
+  "state": {
+    "mode": "open",
+    "advanced": false,
+    "pages": false,
+    "commentPage": "",
+    "moveState": "",
+    "owner": "",
+    "level": "",
+    "draft": "",
+    "subject": "",
+    "initial": "",
+    "project": "",
+    "cycle": "",
+    "assignee": "",
+    "state": "",
+    "label": "",
+    "from": "",
+    "through": "",
+    "title": "",
+    "cursor": "",
+    "statesPage": "",
+    "membersPage": "",
+    "cyclesPage": "",
+    "projectsPage": "",
+    "labelsPage": ""
+  },
+  "actions": [
+    {
+      "id": "detail",
+      "operation": "detail",
+      "name": "@l10n:action.detail",
+      "input": {
+        "resource": "$data.issues.resource",
+        "id": "$row.id",
+        "cursor": "$state.commentPage"
+      }
+    },
+    {
+      "id": "move",
+      "operation": "update",
+      "name": "@l10n:action.move",
+      "input": {
+        "id": "$row.id",
+        "key": "$row.key",
+        "version": "$row.version",
+        "stateId": "$row.stateId",
+        "assigneeId": "$row.assigneeId",
+        "priority": "$row.priority",
+        "resource": "$data.issues.resource",
+        "field": "stateId",
+        "value": "$state.moveState"
+      }
+    },
+    {
+      "id": "assign",
+      "operation": "update",
+      "name": "@l10n:action.assign",
+      "input": {
+        "id": "$row.id",
+        "key": "$row.key",
+        "version": "$row.version",
+        "stateId": "$row.stateId",
+        "assigneeId": "$row.assigneeId",
+        "priority": "$row.priority",
+        "resource": "$data.issues.resource",
+        "field": "assigneeId",
+        "value": "$state.owner"
+      }
+    },
+    {
+      "id": "unassign",
+      "operation": "update",
+      "name": "@l10n:action.unassign",
+      "input": {
+        "id": "$row.id",
+        "key": "$row.key",
+        "version": "$row.version",
+        "stateId": "$row.stateId",
+        "assigneeId": "$row.assigneeId",
+        "priority": "$row.priority",
+        "resource": "$data.issues.resource",
+        "field": "assigneeId",
+        "value": "unassigned"
+      }
+    },
+    {
+      "id": "priority",
+      "operation": "update",
+      "name": "@l10n:action.priority",
+      "input": {
+        "id": "$row.id",
+        "key": "$row.key",
+        "version": "$row.version",
+        "stateId": "$row.stateId",
+        "assigneeId": "$row.assigneeId",
+        "priority": "$row.priority",
+        "resource": "$data.issues.resource",
+        "field": "priority",
+        "value": "$state.level"
+      }
+    },
+    {
+      "id": "comment",
+      "operation": "comment",
+      "name": "@l10n:action.comment",
+      "input": {
+        "id": "$row.id",
+        "key": "$row.key",
+        "version": "$row.version",
+        "stateId": "$row.stateId",
+        "assigneeId": "$row.assigneeId",
+        "priority": "$row.priority",
+        "resource": "$data.issues.resource",
+        "body": "$state.draft",
+        "newId": "$new.id"
+      }
+    },
+    {
+      "id": "create",
+      "operation": "create",
+      "name": "@l10n:action.create",
+      "input": {
+        "resource": "$data.issues.resource",
+        "newId": "$new.id",
+        "stateId": "$state.initial",
+        "title": "$state.subject"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "source": "issues",
+          "fields": [
+            "source"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:f.source"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "source": "issues",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:f.asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "source": "issues",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:f.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:new",
+      "children": [
+        {
+          "type": "text",
+          "source": "issues",
+          "fields": [
+            "source"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:f.source"
+            }
+          }
+        },
+        {
+          "type": "input",
+          "id": "subject",
+          "title": "@l10n:f.title",
+          "required": true
+        },
+        {
+          "type": "picker",
+          "id": "initial",
+          "title": "@l10n:f.state",
+          "source": "states",
+          "fields": [
+            "id",
+            "choice"
+          ],
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.create",
+          "action": "create"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "picker",
+          "id": "mode",
+          "title": "@l10n:show",
+          "options": [
+            "open",
+            "all",
+            "active",
+            "blocked",
+            "blockers"
+          ],
+          "optionLabels": [
+            "@l10n:mode.open",
+            "@l10n:mode.all",
+            "@l10n:mode.active",
+            "@l10n:mode.blocked",
+            "@l10n:mode.blockers"
+          ],
+          "required": true
+        },
+        {
+          "type": "toggle",
+          "id": "advanced",
+          "title": "@l10n:advanced"
+        }
+      ]
+    },
+    {
+      "type": "stack",
+      "visibleWhen": "advanced",
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "picker",
+              "id": "project",
+              "title": "@l10n:f.project",
+              "source": "projects",
+              "fields": [
+                "id",
+                "choice"
+              ],
+              "required": false
+            },
+            {
+              "type": "picker",
+              "id": "cycle",
+              "title": "@l10n:f.cycle",
+              "source": "cycles",
+              "fields": [
+                "id",
+                "choice"
+              ],
+              "required": false
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "picker",
+              "id": "assignee",
+              "title": "@l10n:f.assignee",
+              "source": "members",
+              "fields": [
+                "id",
+                "choice"
+              ],
+              "required": false
+            },
+            {
+              "type": "picker",
+              "id": "state",
+              "title": "@l10n:f.state",
+              "source": "states",
+              "fields": [
+                "id",
+                "choice"
+              ],
+              "required": false
+            },
+            {
+              "type": "picker",
+              "id": "label",
+              "title": "@l10n:f.label",
+              "source": "labels",
+              "fields": [
+                "id",
+                "choice"
+              ],
+              "required": false
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "input",
+              "id": "from",
+              "title": "@l10n:from"
+            },
+            {
+              "type": "input",
+              "id": "through",
+              "title": "@l10n:through"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:clear"
+        }
+      ]
+    },
+    {
+      "type": "search",
+      "id": "title",
+      "title": "@l10n:search"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:fresh"
+    },
+    {
+      "type": "table",
+      "source": "issues",
+      "title": "@l10n:view.issues.name",
+      "fields": [
+        "key",
+        "title",
+        "state",
+        "assignee",
+        "priority",
+        "project",
+        "cycle",
+        "due",
+        "link",
+        "version",
+        "id"
+      ],
+      "columns": {
+        "key": {
+          "label": "@l10n:f.key"
+        },
+        "title": {
+          "label": "@l10n:f.title"
+        },
+        "state": {
+          "label": "@l10n:f.state"
+        },
+        "assignee": {
+          "label": "@l10n:f.assignee"
+        },
+        "priority": {
+          "label": "@l10n:f.priority",
+          "detail": true
+        },
+        "project": {
+          "label": "@l10n:f.project",
+          "detail": true
+        },
+        "cycle": {
+          "label": "@l10n:f.cycle",
+          "detail": true
+        },
+        "due": {
+          "label": "@l10n:f.due",
+          "detail": true
+        },
+        "link": {
+          "label": "@l10n:f.link",
+          "detail": true
+        },
+        "version": {
+          "label": "@l10n:f.version",
+          "format": "dateTime",
+          "timeZone": "local",
+          "detail": true
+        },
+        "id": {
+          "label": "@l10n:f.id",
+          "detail": true
+        }
+      },
+      "children": [
+        {
+          "type": "input",
+          "id": "commentPage",
+          "title": "@l10n:f.nextComments"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.detail",
+          "action": "detail"
+        },
+        {
+          "type": "result",
+          "action": "detail",
+          "itemsKey": "items",
+          "fields": [
+            "key",
+            "title",
+            "description",
+            "link",
+            "version",
+            "nextComments"
+          ],
+          "columns": {
+            "key": {
+              "label": "@l10n:f.key"
+            },
+            "title": {
+              "label": "@l10n:f.title"
+            },
+            "description": {
+              "label": "@l10n:f.description",
+              "format": "lines"
+            },
+            "link": {
+              "label": "@l10n:f.link"
+            },
+            "version": {
+              "label": "@l10n:f.version",
+              "format": "dateTime",
+              "timeZone": "local"
+            },
+            "nextComments": {
+              "label": "@l10n:f.nextComments"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "detail",
+          "itemsKey": "comments",
+          "fields": [
+            "author",
+            "created",
+            "body"
+          ],
+          "columns": {
+            "author": {
+              "label": "@l10n:f.author"
+            },
+            "created": {
+              "label": "@l10n:f.created",
+              "format": "dateTime",
+              "timeZone": "local"
+            },
+            "body": {
+              "label": "@l10n:f.body",
+              "format": "lines"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:safety"
+        },
+        {
+          "type": "group",
+          "title": "@l10n:change",
+          "children": [
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "picker",
+                  "id": "moveState",
+                  "title": "@l10n:f.state",
+                  "source": "states",
+                  "fields": [
+                    "id",
+                    "choice"
+                  ],
+                  "required": true
+                },
+                {
+                  "type": "button",
+                  "title": "@l10n:action.move",
+                  "action": "move"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "picker",
+                  "id": "owner",
+                  "title": "@l10n:f.assignee",
+                  "source": "members",
+                  "fields": [
+                    "id",
+                    "choice"
+                  ],
+                  "required": true
+                },
+                {
+                  "type": "button",
+                  "title": "@l10n:action.assign",
+                  "action": "assign"
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "title": "@l10n:action.unassign",
+              "action": "unassign"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "picker",
+                  "id": "level",
+                  "title": "@l10n:f.priority",
+                  "options": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  "optionLabels": [
+                    "@l10n:p.0",
+                    "@l10n:p.1",
+                    "@l10n:p.2",
+                    "@l10n:p.3",
+                    "@l10n:p.4"
+                  ],
+                  "initialField": "priority",
+                  "required": true
+                },
+                {
+                  "type": "button",
+                  "title": "@l10n:action.priority",
+                  "action": "priority"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "multiline",
+          "id": "draft",
+          "title": "@l10n:draft",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.comment",
+          "action": "comment"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "create",
+      "itemsKey": "items",
+      "fields": [
+        "key",
+        "title",
+        "state",
+        "assignee",
+        "priority",
+        "version",
+        "link"
+      ],
+      "columns": {
+        "key": {
+          "label": "@l10n:f.key"
+        },
+        "title": {
+          "label": "@l10n:f.title"
+        },
+        "state": {
+          "label": "@l10n:f.state"
+        },
+        "assignee": {
+          "label": "@l10n:f.assignee"
+        },
+        "priority": {
+          "label": "@l10n:f.priority"
+        },
+        "version": {
+          "label": "@l10n:f.version",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:f.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "move",
+      "itemsKey": "items",
+      "fields": [
+        "key",
+        "title",
+        "state",
+        "assignee",
+        "priority",
+        "version",
+        "link"
+      ],
+      "columns": {
+        "key": {
+          "label": "@l10n:f.key"
+        },
+        "title": {
+          "label": "@l10n:f.title"
+        },
+        "state": {
+          "label": "@l10n:f.state"
+        },
+        "assignee": {
+          "label": "@l10n:f.assignee"
+        },
+        "priority": {
+          "label": "@l10n:f.priority"
+        },
+        "version": {
+          "label": "@l10n:f.version",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:f.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "assign",
+      "itemsKey": "items",
+      "fields": [
+        "key",
+        "title",
+        "state",
+        "assignee",
+        "priority",
+        "version",
+        "link"
+      ],
+      "columns": {
+        "key": {
+          "label": "@l10n:f.key"
+        },
+        "title": {
+          "label": "@l10n:f.title"
+        },
+        "state": {
+          "label": "@l10n:f.state"
+        },
+        "assignee": {
+          "label": "@l10n:f.assignee"
+        },
+        "priority": {
+          "label": "@l10n:f.priority"
+        },
+        "version": {
+          "label": "@l10n:f.version",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:f.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "unassign",
+      "itemsKey": "items",
+      "fields": [
+        "key",
+        "title",
+        "state",
+        "assignee",
+        "priority",
+        "version",
+        "link"
+      ],
+      "columns": {
+        "key": {
+          "label": "@l10n:f.key"
+        },
+        "title": {
+          "label": "@l10n:f.title"
+        },
+        "state": {
+          "label": "@l10n:f.state"
+        },
+        "assignee": {
+          "label": "@l10n:f.assignee"
+        },
+        "priority": {
+          "label": "@l10n:f.priority"
+        },
+        "version": {
+          "label": "@l10n:f.version",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:f.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "priority",
+      "itemsKey": "items",
+      "fields": [
+        "key",
+        "title",
+        "state",
+        "assignee",
+        "priority",
+        "version",
+        "link"
+      ],
+      "columns": {
+        "key": {
+          "label": "@l10n:f.key"
+        },
+        "title": {
+          "label": "@l10n:f.title"
+        },
+        "state": {
+          "label": "@l10n:f.state"
+        },
+        "assignee": {
+          "label": "@l10n:f.assignee"
+        },
+        "priority": {
+          "label": "@l10n:f.priority"
+        },
+        "version": {
+          "label": "@l10n:f.version",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:f.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "comment",
+      "itemsKey": "items",
+      "fields": [
+        "key",
+        "commentId",
+        "body",
+        "link"
+      ],
+      "columns": {
+        "key": {
+          "label": "@l10n:f.key"
+        },
+        "commentId": {
+          "label": "@l10n:f.commentId"
+        },
+        "body": {
+          "label": "@l10n:f.body",
+          "format": "lines"
+        },
+        "link": {
+          "label": "@l10n:f.link"
+        }
+      }
+    },
+    {
+      "type": "toggle",
+      "id": "pages",
+      "title": "@l10n:paging"
+    },
+    {
+      "type": "stack",
+      "visibleWhen": "pages",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:pageHelp"
+        },
+        {
+          "type": "group",
+          "title": "@l10n:page.issues",
+          "children": [
+            {
+              "type": "text",
+              "source": "issues",
+              "fields": [
+                "next"
+              ],
+              "columns": {
+                "next": {
+                  "label": "@l10n:f.next"
+                }
+              }
+            },
+            {
+              "type": "input",
+              "id": "cursor",
+              "title": "@l10n:pageInput.issues"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "@l10n:page.states",
+          "children": [
+            {
+              "type": "text",
+              "source": "states",
+              "fields": [
+                "next"
+              ],
+              "columns": {
+                "next": {
+                  "label": "@l10n:f.next"
+                }
+              }
+            },
+            {
+              "type": "input",
+              "id": "statesPage",
+              "title": "@l10n:pageInput.states"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "@l10n:page.members",
+          "children": [
+            {
+              "type": "text",
+              "source": "members",
+              "fields": [
+                "next"
+              ],
+              "columns": {
+                "next": {
+                  "label": "@l10n:f.next"
+                }
+              }
+            },
+            {
+              "type": "input",
+              "id": "membersPage",
+              "title": "@l10n:pageInput.members"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "@l10n:page.cycles",
+          "children": [
+            {
+              "type": "text",
+              "source": "cycles",
+              "fields": [
+                "next"
+              ],
+              "columns": {
+                "next": {
+                  "label": "@l10n:f.next"
+                }
+              }
+            },
+            {
+              "type": "input",
+              "id": "cyclesPage",
+              "title": "@l10n:pageInput.cycles"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "@l10n:page.projects",
+          "children": [
+            {
+              "type": "text",
+              "source": "projects",
+              "fields": [
+                "next"
+              ],
+              "columns": {
+                "next": {
+                  "label": "@l10n:f.next"
+                }
+              }
+            },
+            {
+              "type": "input",
+              "id": "projectsPage",
+              "title": "@l10n:pageInput.projects"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "@l10n:page.labels",
+          "children": [
+            {
+              "type": "text",
+              "source": "labels",
+              "fields": [
+                "next"
+              ],
+              "columns": {
+                "next": {
+                  "label": "@l10n:f.next"
+                }
+              }
+            },
+            {
+              "type": "input",
+              "id": "labelsPage",
+              "title": "@l10n:pageInput.labels"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "chat": [
+    {
+      "mode": "temporary",
+      "connector": "linear",
+      "operation": "issues",
+      "layout": "table",
+      "fields": [
+        "items.key",
+        "items.title",
+        "items.state",
+        "items.due"
+      ]
+    }
+  ]
+}

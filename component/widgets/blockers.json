@@ -1,0 +1,92 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.blockers.name",
+  "accessibility": "@l10n:widget.blockers.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "dataSources": [
+    {
+      "id": "blockers",
+      "operation": "blockers",
+      "name": "@l10n:widget.blockers.name",
+      "input": {}
+    }
+  ],
+  "state": {},
+  "actions": [],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "source": "blockers",
+          "fields": [
+            "source"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:f.source"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "source": "blockers",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:f.asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "source": "blockers",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:f.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "source": "blockers",
+      "fields": [
+        "key",
+        "title",
+        "assignee",
+        "state"
+      ],
+      "columns": {
+        "key": {
+          "label": "@l10n:f.key"
+        },
+        "title": {
+          "label": "@l10n:f.title"
+        },
+        "assignee": {
+          "label": "@l10n:f.assignee"
+        },
+        "state": {
+          "label": "@l10n:f.state",
+          "detail": true
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:fresh"
+    }
+  ],
+  "target": "issues"
+}

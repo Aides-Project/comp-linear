@@ -1,0 +1,123 @@
+{
+  "connections": [
+    {
+      "id": "linearagent",
+      "origin": "https://mcp.linear.app"
+    }
+  ],
+  "resources": [
+    {
+      "id": "team",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "search",
+      "name": "Search via read-only Linear MCP",
+      "aliases": [
+        "使用只读 Linear MCP 搜索"
+      ],
+      "description": "Explicitly selected, separate read-only MCP connection. Search by title in an authorized team. Requires a reviewed tool descriptor and registration.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 73
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified"
+            ]
+          },
+          "next": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "key",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 12
+          }
+        },
+        "required": [
+          "resource",
+          "source",
+          "asOf",
+          "status",
+          "next",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "linearagent",
+      "resources": [
+        "team"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "linearagent"
+        }
+      }
+    }
+  ]
+}

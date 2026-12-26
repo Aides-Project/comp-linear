@@ -6,7 +6,7 @@
 
 按团队、项目和周期跟进 Linear 问题。先看阻塞项及近期评论，再决定是否向同事询问进展。
 
-**当前为本地构建。** 在线登录仍待公开客户端注册、Aides 签名配置及组织准入。独立 MCP 搜索还需要审核工具描述。未开放时不会展示模拟业务数据。
+在线登录仍待公开客户端注册、Aides 签名配置及组织准入。独立 MCP 搜索还需要审核工具描述。未开放时不会展示模拟业务数据。
 
 ## 功能 {#features}
 
@@ -51,7 +51,7 @@ query Setup {
 
 ## 开发 {#development}
 
-采用 Node.js 24.12 或更高版本，按[英文说明](README.md#development)核对固定工具版本。本地生态服务 v2 需要配套工具。使用合成数据检查契约、语言、版本说明、打包及摘要，勿变更发布工作流。通过隔离客户端加载 `test/fixtures/preview.json`，检查页面和小组件的双语正常、空白、失败和拒绝状态。分发前在获准测试组织复核权限、冲突、回执丢失和撤权。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)使用合成数据检查契约、语言、版本说明、打包及摘要，勿变更发布工作流。通过隔离客户端加载 `test/fixtures/preview.json`，检查页面和小组件的双语正常、空白、失败和拒绝状态。分发前在获准测试组织复核权限、冲突、回执丢失和撤权。
 
 ## 贡献 {#contributing}
 

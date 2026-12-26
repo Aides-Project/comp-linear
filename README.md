@@ -6,7 +6,7 @@
 
 Track Linear issues across teams, projects and cycles. Review a blocker with its recent comments before asking a teammate for an update.
 
-**Local build.** Live sign-in needs a reviewed public client, a signed Aides service registration and permission from your Linear workspace. Those approvals are pending. The separate MCP search also requires a reviewed tool descriptor. An unavailable connection returns no sample work.
+Live sign-in needs a reviewed public client, a signed Aides service registration and permission from your Linear workspace. Those approvals are pending. The separate MCP search also requires a reviewed tool descriptor. An unavailable connection returns no sample work.
 
 ## Features
 
@@ -51,7 +51,7 @@ To upgrade, keep your binding and check disabled actions before granting new sco
 
 ## Development
 
-Use Node.js 24.12 or later and the [pinned tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts. This development build also requires the reviewed local ecosystem updates to inspect capability v2. Keep release workflow pins unchanged until those tools are published.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Verify that `inspect` lists ecosystemServices v2 under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
@@ -59,6 +59,7 @@ node "$AIDES_COMPONENT_CLI" validate
 node "$AIDES_COMPONENT_CLI" locales
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
 node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" publication check
 node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
 node "$AIDES_COMPONENT_CLI" package
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256

@@ -37,7 +37,7 @@ query Setup {
 
 ## Requirements
 
-Aides 0.8.3 or later with service v1, ecosystem services v2 and Chat summary v1, a network connection and a Linear account with team access. Workspace policies, plan costs and [rate limits](https://linear.app/developers/rate-limiting) apply. There is no extra component fee. Stop on access errors and check Accounts. After a rate limit, wait before refreshing.
+Aides 0.8.6 or later with service v1, ecosystem services v2 and Chat summary v1, a network connection and a Linear account with team access. Workspace policies, plan costs and [rate limits](https://linear.app/developers/rate-limiting) apply. There is no extra component fee. Stop on access errors and check Accounts. After a rate limit, wait before refreshing.
 
 The list returns up to 12 issues per page. Each choice list returns up to 25 entries, and details show up to five comments per page. An ellipsis marks clipped previews. **partial** means more results may exist. A failed request does not establish that a team has no blockers.
 

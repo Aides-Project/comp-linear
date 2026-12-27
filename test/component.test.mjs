@@ -1,11 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import graph from '../component/connector/linear.json' with {type:'json'}
-import remote from '../component/connector/linearagent.json' with {type:'json'}
+import graph from '../component/connectors/linear.json' with {type:'json'}
+import remote from '../component/connectors/linearagent.json' with {type:'json'}
 import manifest from '../component/component.json' with {type:'json'}
 
 test('GraphQL and read-only MCP have separate grants and closed shapes', () => {
-  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.equal(manifest.minAidesVersion,'0.8.6')
   for(const [connector,id,origin] of [[graph,'linear','https://api.linear.app'],[remote,'linearagent','https://mcp.linear.app']]){
     assert.deepEqual(connector.connections,[{id,origin}])
     for(const op of connector.operations){

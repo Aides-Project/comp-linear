@@ -37,7 +37,7 @@ query Setup {
 
 ## 使用条件 {#requirements}
 
-需要 Aides 0.8.3 或更高版本，支持 service v1、生态服务 v2 和 Chat 摘要 v1。需要网络和可访问目标团队的 Linear 账户。受组织政策、套餐费用及[服务限额](https://linear.app/developers/rate-limiting)约束。组件本身不另收费。权限失效请先检查账户，限流后请等待再刷新。
+需要 Aides 0.8.6 或更高版本，支持 service v1、生态服务 v2 和 Chat 摘要 v1。需要网络和可访问目标团队的 Linear 账户。受组织政策、套餐费用及[服务限额](https://linear.app/developers/rate-limiting)约束。组件本身不另收费。权限失效请先检查账户，限流后请等待再刷新。
 
 每页最多显示 12 个问题、每类 25 个选项、5 条评论。省略号表示预览被截短，partial 表示可能还有更多结果。请求失败不能视为没有阻塞项。
 

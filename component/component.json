@@ -3,7 +3,7 @@
   "id": "linear",
   "name": "Linear",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Track Linear issues across teams, projects and cycles.",
   "license": "MIT",
   "keywords": [
@@ -22,12 +22,12 @@
     {
       "id": "linear",
       "name": "Linear issues",
-      "entry": "connector/linear.json"
+      "entry": "connectors/linear.json"
     },
     {
       "id": "linearagent",
       "name": "Linear MCP search",
-      "entry": "connector/linearagent.json"
+      "entry": "connectors/linearagent.json"
     }
   ],
   "skills": [

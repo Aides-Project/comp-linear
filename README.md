@@ -12,7 +12,7 @@ Live sign-in needs a reviewed public client, a signed Aides service registration
 
 - Select a team, then narrow issues by project, cycle, owner, workflow state, label, title or inclusive due dates. Open an issue to read recent comments and copy the original link.
 - Create an issue in a current team state. Review one assignment, priority change, state transition or comment at a time. Aides compares the observed issue and reads the result back.
-- Add **Current cycle blockers** to see open issues with unresolved dependencies in this cycle. The Widget shows live results and a check time. It has no offline cache.
+- Add **Current cycle blockers** to see open issues with unresolved dependencies in this cycle. In **Edit widgets**, preview small, medium and large sizes with fictional issues, even offline. The dashboard shows only live results and a check time. It has no offline cache.
 - Ask **Review Linear blockers** to draft follow-ups in English or Chinese. A draft stays unsent until you select the issue and approve the change.
 
 ## Getting started
@@ -37,7 +37,7 @@ query Setup {
 
 ## Requirements
 
-Aides 0.8.6 or later with service v1, ecosystem services v2 and Chat summary v1, a network connection and a Linear account with team access. Workspace policies, plan costs and [rate limits](https://linear.app/developers/rate-limiting) apply. There is no extra component fee. Stop on access errors and check Accounts. After a rate limit, wait before refreshing.
+Aides 0.8.6 or later with service v1, ecosystem services v2, Chat summary v1 and Widget presentation v1, a network connection and a Linear account with team access. Workspace policies, plan costs and [rate limits](https://linear.app/developers/rate-limiting) apply. There is no extra component fee. Stop on access errors and check Accounts. After a rate limit, wait before refreshing.
 
 The list returns up to 12 issues per page. Each choice list returns up to 25 entries, and details show up to five comments per page. An ellipsis marks clipped previews. **partial** means more results may exist. A failed request does not establish that a team has no blockers.
 
@@ -51,7 +51,7 @@ To upgrade, keep your binding and check disabled actions before granting new sco
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Verify that `inspect` lists ecosystemServices v2 under hostRequirements.
+Use Node.js 24.12 or later. For this unreleased source, use a matching CLI and SDK checkout that supports `connectors/` and Widget presentation v1. The [workflow pin](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) predates these changes. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts. Check that `inspect` lists `ecosystemServices` v2 and `widgetPresentation` v1 under `hostRequirements`.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect

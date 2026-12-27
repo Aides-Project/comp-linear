@@ -12,7 +12,7 @@
 
 - 按项目、周期、负责人、状态、标签、标题或截止日期范围筛选。选择问题即可读取详情、评论并复制原文链接。
 - 按团队当前可用状态创建问题。逐项核对分派、取消分派、优先级、状态变更或评论。Aides 在写入前比较旧值，写入后回读核实。
-- 「本周期阻塞项」小组件显示当前周期中有未解决阻塞关系的问题和查询时间。仅在线读取，无离线副本。
+- 在「编辑小组件」中可离线预览「本周期阻塞项」的小、中、大三档，预览使用虚构问题。仪表盘仅在线显示当前周期中有未解决阻塞关系的问题和查询时间，不保留离线副本。
 - 使用「跟进 Linear 阻塞项」以中英文起草跟进评论。先选定问题，再逐条确认发送。
 
 ## 开始使用 {#getting-started}
@@ -37,7 +37,7 @@ query Setup {
 
 ## 使用条件 {#requirements}
 
-需要 Aides 0.8.6 或更高版本，支持 service v1、生态服务 v2 和 Chat 摘要 v1。需要网络和可访问目标团队的 Linear 账户。受组织政策、套餐费用及[服务限额](https://linear.app/developers/rate-limiting)约束。组件本身不另收费。权限失效请先检查账户，限流后请等待再刷新。
+需要 Aides 0.8.6 或更高版本，支持 service v1、生态服务 v2、Chat 摘要 v1 和小组件展示协议 v1。需要网络和可访问目标团队的 Linear 账户。受组织政策、套餐费用及[服务限额](https://linear.app/developers/rate-limiting)约束。组件本身不另收费。权限失效请先检查账户，限流后请等待再刷新。
 
 每页最多显示 12 个问题、每类 25 个选项、5 条评论。省略号表示预览被截短，partial 表示可能还有更多结果。请求失败不能视为没有阻塞项。
 
@@ -51,7 +51,7 @@ query Setup {
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)使用合成数据检查契约、语言、版本说明、打包及摘要，勿变更发布工作流。通过隔离客户端加载 `test/fixtures/preview.json`，检查页面和小组件的双语正常、空白、失败和拒绝状态。分发前在获准测试组织复核权限、冲突、回执丢失和撤权。
+使用 Node.js 24.12 或更高版本。[工作流固定版本](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)尚未支持本次改动。验证未发布源码时，请使用支持 `connectors/` 和小组件展示协议 v1 的同版 CLI 和 SDK。将 AIDES_COMPONENT_CLI 设为 cli/index.mts 的绝对路径，检查 `inspect` 输出的 `hostRequirements` 包含 `ecosystemServices` v2 和 `widgetPresentation` v1。按[英文开发步骤](README.md#development)使用合成数据检查契约、语言、版本说明、打包及摘要，勿变更发布工作流。通过隔离客户端加载 `test/fixtures/preview.json`，检查页面和小组件的双语正常、空白、失败和拒绝状态。分发前在获准测试组织复核权限、冲突、回执丢失和撤权。
 
 ## 贡献 {#contributing}
 

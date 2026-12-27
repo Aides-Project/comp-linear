@@ -88,5 +88,44 @@
       "text": "@l10n:fresh"
     }
   ],
-  "target": "issues"
+  "target": "issues",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.blockers.sample.signIn.title",
+          "value": "@l10n:widget.blockers.sample.signIn.value",
+          "detail": "@l10n:widget.blockers.sample.signIn.detail"
+        },
+        {
+          "title": "@l10n:widget.blockers.sample.export.title",
+          "value": "@l10n:widget.blockers.sample.export.value",
+          "detail": "@l10n:widget.blockers.sample.export.detail"
+        },
+        {
+          "title": "@l10n:widget.blockers.sample.alerts.title",
+          "value": "@l10n:widget.blockers.sample.alerts.value",
+          "detail": "@l10n:widget.blockers.sample.alerts.detail"
+        },
+        {
+          "title": "@l10n:widget.blockers.sample.search.title",
+          "value": "@l10n:widget.blockers.sample.search.value",
+          "detail": "@l10n:widget.blockers.sample.search.detail"
+        }
+      ]
+    }
+  }
 }

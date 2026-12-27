@@ -48,3 +48,25 @@ test('Both locales cover resource setup and all rendered copy, including recover
   const skill=readFileSync(new URL('../component/skills/triage/SKILL.md',import.meta.url),'utf8')
   for(const rule of ['explicitly selected issue','Never replay','仅对用户明确选择的问题','禁止盲重发']) assert.ok(skill.includes(rule))
 })
+
+test('Blocker previews show localized issues at three sizes without feeding live rows',()=>{
+  const {version,variants,sample}=widget.widgetPresentation
+  assert.equal(widget.size,'medium')
+  assert.equal(version,1)
+  assert.deepEqual(variants,{small:{maxRows:1},medium:{maxRows:3},large:{maxRows:6}})
+  const {widgetPresentation,...live}=widget
+  const liveJSON=JSON.stringify(live)
+  for(const lang of [en,zh]){
+    const rows=sample.rows.map(row=>Object.fromEntries(Object.entries(row).map(([field,ref])=>{
+      assert.match(ref,/^@l10n:widget\.blockers\.sample\./)
+      assert.ok(!liveJSON.includes(ref))
+      return [field,lang[ref.slice(6)]]
+    })))
+    assert.equal(new Set(rows.map(row=>row.title)).size,4)
+    for(const {title,value,detail} of rows){
+      assert.match(title,/^APP-\d+$/)
+      assert.match(value,lang===en?/[A-Za-z]/:/\p{Script=Han}/u)
+      assert.match(detail,lang===en?/[A-Za-z]/:/\p{Script=Han}/u)
+    }
+  }
+})

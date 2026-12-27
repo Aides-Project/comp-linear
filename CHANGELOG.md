@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview Current cycle blockers in three sizes using fictional issues without contacting Linear.
+
+### Upgrade
+
+- Requires Aides 0.8.6 or later. Keep existing team bindings and permissions.
+
 ## 1.0.0
 
 ### Added

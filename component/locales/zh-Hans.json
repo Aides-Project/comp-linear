@@ -77,5 +77,17 @@
   "pageInput.projects": "项目游标",
   "page.projects": "项目",
   "pageInput.labels": "标签游标",
-  "page.labels": "标签"
+  "page.labels": "标签",
+  "widget.blockers.sample.signIn.title": "APP-12",
+  "widget.blockers.sample.signIn.value": "修复登录",
+  "widget.blockers.sample.signIn.detail": "小凯，进行中",
+  "widget.blockers.sample.export.title": "APP-18",
+  "widget.blockers.sample.export.value": "导出报表",
+  "widget.blockers.sample.export.detail": "小林，审核中",
+  "widget.blockers.sample.alerts.title": "APP-21",
+  "widget.blockers.sample.alerts.value": "测试提醒",
+  "widget.blockers.sample.alerts.detail": "小莫，待办",
+  "widget.blockers.sample.search.title": "APP-27",
+  "widget.blockers.sample.search.value": "索引笔记",
+  "widget.blockers.sample.search.detail": "小林，待办"
 }
